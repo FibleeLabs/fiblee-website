@@ -1,0 +1,63 @@
+:root {
+  --ink: #0a0f1e;
+  --ink-2: #121829;
+  --graphite: #2a3045;
+  --bone: #f2efe8;
+  --mist: #b8c0d6;
+  --cobalt: #2f5bff;
+  --cobalt-soft: #7d97ff;
+  --copper: #c8905a;
+
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Geist', 'Inter', system-ui, sans-serif;
+
+  --gutter: clamp(20px, 6vw, 88px);
+  --measure: 62ch;
+  --rule: 1px solid rgba(184, 192, 214, 0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--cobalt-soft); outline-offset: 4px; border-radius: 2px; }
+img, svg, canvas { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+
+.wrap { padding-inline: var(--gutter); max-width: 1440px; margin-inline: auto; }
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+}
+.display i { font-style: italic; }
+
+.lede { color: var(--mist); font-size: 1.125rem; max-width: 46ch; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 48px; padding: 0 22px; border-radius: 999px;
+  font-size: 0.95rem; font-weight: 500; letter-spacing: 0.005em;
+  border: 1px solid transparent; cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.btn-primary { background: var(--bone); color: var(--ink); }
+.btn-primary:hover { background: #fff; }
+.btn-ghost { border-color: rgba(242, 239, 232, 0.22); color: var(--bone); }
+.btn-ghost:hover { border-color: rgba(242, 239, 232, 0.5); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

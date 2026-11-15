@@ -1,0 +1,24 @@
+---
+---
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" aria-label="Fiblee home">fiblee</a>
+    <nav aria-label="Primary">
+      <a href="#product">Product</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#docs">Docs</a>
+    </nav>
+    <a class="btn btn-ghost nav-cta" href="#start">Sign in</a>
+  </div>
+</header>
+
+<style>
+  .nav { position: absolute; inset: 0 0 auto 0; z-index: 10; }
+  .nav-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  .brand { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: -0.02em; }
+  nav { display: flex; gap: 28px; font-size: 0.95rem; color: var(--mist); }
+  nav a:hover { color: var(--bone); }
+  .nav-cta { height: 40px; padding-inline: 18px; }
+  @media (max-width: 900px) { nav { display: none; } }
+</style>

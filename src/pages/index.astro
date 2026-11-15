@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+
+const capabilities = [
+  { title: 'Triggers from anywhere', body: 'A new row, an inbound email, a webhook, a schedule. Anything that happens in your stack can start a run.' },
+  { title: 'Branching without diagrams', body: 'Describe the decision in plain language. Fiblee builds the branches, handles the edge cases and shows you the path each run took.' },
+  { title: 'Human steps, when they matter', body: 'Add an approval or a quick check. The run waits, pings the right person and continues the moment they respond.' },
+  { title: 'Every run, explained', body: 'See what ran, what it read, what it changed and why. Replay any step with the same inputs.' },
+];
+
+const steps = [
+  { name: 'Connect', body: 'Sign in to the tools you use. Fiblee reads their shape and keeps the connection healthy.' },
+  { name: 'Describe', body: 'Write what should happen in your own words. Refine it like a document, not a diagram.' },
+  { name: 'Run', body: 'Turn it on. Watch the first runs, then let it work in the background.' },
+];
+---
+<Base title="Fiblee – Automation that runs your work" description="Connect the tools your team already uses, describe what should happen, and Fiblee carries each task from trigger to done.">
+  <Nav />
+  <Hero />
+
+  <section id="product" class="wrap section">
+    <h2 class="display section-title">Built for the work between the tools.</h2>
+    <ul class="cap-list">
+      {capabilities.map(c => (
+        <li>
+          <h3>{c.title}</h3>
+          <p>{c.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="how" class="wrap section">
+    <h2 class="display section-title">Three steps, then it runs on its own.</h2>
+    <ol class="steps">
+      {steps.map(s => (
+        <li>
+          <h3>{s.name}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="start" class="wrap section closing">
+    <h2 class="display closing-title">Hand the <i>routine</i> to Fiblee.</h2>
+    <p class="lede">Free while you build your first ten automations. No card needed.</p>
+    <div class="closing-actions">
+      <a class="btn btn-primary" href="#">Create your workspace</a>
+      <a class="btn btn-ghost" href="#">Talk to us</a>
+    </div>
+  </section>
+
+  <footer class="wrap footer">
+    <span class="brand">fiblee</span>
+    <nav aria-label="Footer">
+      <a href="#">Docs</a><a href="#">Changelog</a><a href="#">Security</a><a href="#">Privacy</a>
+    </nav>
+    <span class="copy">© 2026 Fiblee</span>
+  </footer>
+</Base>
+
+<style>
+  .section { padding-block: 120px; border-top: var(--rule); }
+  .section-title { font-size: clamp(2rem, 4.2vw, 3.6rem); max-width: 18ch; margin-bottom: 64px; }
+
+  .cap-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: var(--gutter); }
+  .cap-list li { padding-block: 28px; border-top: var(--rule); display: grid; gap: 10px; }
+  .cap-list h3 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; }
+  .cap-list p { color: var(--mist); max-width: 46ch; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); counter-reset: step; }
+  .steps li { position: relative; padding-top: 22px; border-top: 1px solid var(--cobalt); display: grid; gap: 10px; }
+  .steps li::before { content: ''; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--cobalt); }
+  .steps h3 { font-family: var(--font-display); font-size: 2rem; font-weight: 400; letter-spacing: -0.01em; }
+  .steps p { color: var(--mist); }
+
+  .closing { display: grid; gap: 24px; padding-block: 160px; }
+  .closing-title { font-size: clamp(2.6rem, 6vw, 5.4rem); max-width: 12ch; }
+  .closing-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+
+  .footer { border-top: var(--rule); padding-block: 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 0.9rem; color: var(--mist); }
+  .footer .brand { font-family: var(--font-display); font-size: 1.4rem; color: var(--bone); }
+  .footer nav { display: flex; gap: 22px; }
+  .footer nav a:hover { color: var(--bone); }
+
+  @media (max-width: 900px) {
+    .section { padding-block: 80px; }
+    .cap-list, .steps { grid-template-columns: 1fr; }
+    .steps { gap: 40px; }
+    .closing { padding-block: 110px; }
+  }
+</style>
