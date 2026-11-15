@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fiblee logo, final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Geist:wght@400;500&display=swap" />
+<style>
+  :root { --ink:#070b16; --bone:#f2efe8; --mist:#b8c0d6; --cobalt:#2f5bff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0e1322; color:var(--bone); font-family:Geist, system-ui, sans-serif; padding:40px clamp(20px,5vw,72px) 80px; }
+  h1 { font-family:Michroma, sans-serif; font-size:1.1rem; letter-spacing:.18em; margin:0 0 8px; }
+  .sub { color:var(--mist); margin:0 0 36px; max-width:62ch; line-height:1.5; }
+  .grid { display:grid; grid-template-columns: 2fr 1fr; gap:16px; }
+  .tile { border-radius:14px; display:grid; place-items:center; padding:32px; min-height:220px; }
+  .hero { background: radial-gradient(120% 120% at 70% 30%, #141b33 0%, #070b16 60%); min-height:460px; grid-row: span 2; }
+  .dark { background:var(--ink); } .light { background:var(--bone); color:#0a0f1e; } .cobalt { background:var(--cobalt); color:#fff; }
+  .full { grid-column: 1 / -1; }
+  .lock { display:inline-flex; align-items:center; gap:14px; }
+  .w { font-family:Michroma, sans-serif; letter-spacing:.22em; margin-right:-.22em; line-height:1; }
+  .stack { display:grid; justify-items:center; gap:26px; }
+  .sizes { display:flex; align-items:flex-end; gap:40px; }
+  .sizes figure { margin:0; display:grid; justify-items:center; gap:10px; color:var(--mist); font-size:.8rem; }
+  .fav { border-radius:22%; }
+  h2 { font-size:.9rem; font-weight:500; color:var(--mist); margin:40px 0 12px; }
+</style>
+</head>
+<body>
+<h1>FIBLEE — FIBRE, FINAL</h1>
+<p class="sub">Nine hairline strands gather into one bundle, cross at the centre, and release. One cobalt strand runs straight through and ends in a point. The icon version uses five heavier strands so it stays crisp at 16px. Files are in <code>public/brand/</code>.</p>
+
+<div class="grid">
+  <div class="tile hero"><img src="/brand/fiblee-mark.svg" width="340" alt="" /></div>
+  <div class="tile dark"><div class="lock"><img src="/brand/fiblee-icon.svg" width="48" alt="" /><span class="w" style="font-size:1.35rem">FIBLEE</span></div></div>
+  <div class="tile light"><div class="lock"><img src="/brand/fiblee-icon-dark.svg" width="48" alt="" /><span class="w" style="font-size:1.35rem">FIBLEE</span></div></div>
+  <div class="tile dark full" style="min-height:360px"><div class="stack"><img src="/brand/fiblee-mark.svg" width="150" alt="" /><span class="w" style="font-size:2rem">FIBLEE</span><span style="font-size:.78rem;letter-spacing:.32em;color:#7d97ff">REDEFINING WHAT'S POSSIBLE</span></div></div>
+</div>
+
+<h2>At size</h2>
+<div class="tile dark" style="justify-content:start; display:flex; padding:40px">
+  <div class="sizes">
+    <figure><img class="fav" src="/favicon.svg" width="16" height="16" alt="" />16</figure>
+    <figure><img class="fav" src="/favicon.svg" width="32" height="32" alt="" />32</figure>
+    <figure><img class="fav" src="/favicon.svg" width="64" height="64" alt="" />64</figure>
+    <figure><img class="fav" src="/favicon.svg" width="128" height="128" alt="" />128</figure>
+    <figure><img src="/brand/fiblee-icon.svg" width="48" alt="" />icon</figure>
+    <figure><img src="/brand/fiblee-mark.svg" width="120" alt="" />mark</figure>
+  </div>
+</div>
+</body>
+</html>
