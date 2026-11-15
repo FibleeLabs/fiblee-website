@@ -1,9 +1,14 @@
 ---
-interface Props { size?: number; class?: string }
-const { size = 18, class: cls = '' } = Astro.props;
+interface Props { size?: number; class?: string; wordmark?: boolean }
+const { size = 28, class: cls = '', wordmark = true } = Astro.props;
 ---
-<span class={`logo ${cls}`} style={`font-size:${size}px`}>FIBLEE</span>
+<span class={`logo ${cls}`}>
+  <img src="/brand/fiblee-mark-128.png" width={size} height={size} alt="" decoding="async" />
+  {wordmark && <span class="logo-word" style={`font-size:${Math.round(size * 0.6)}px`}>FIBLEE</span>}
+</span>
 
 <style>
-  .logo { font-family: 'Michroma', var(--font-body); letter-spacing: .24em; margin-right: -.24em; line-height: 1; color: inherit; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: inherit; }
+  .logo img { border-radius: 22%; }
+  .logo-word { font-family: 'Michroma', var(--font-body); letter-spacing: .24em; margin-right: -.24em; line-height: 1; }
 </style>
