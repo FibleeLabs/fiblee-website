@@ -4,13 +4,15 @@ import Logo from './Logo.astro';
 <header class="nav">
   <div class="wrap nav-inner">
     <a href="/" class="brand" aria-label="Fiblee home"><Logo size={30} /></a>
+    <input type="checkbox" id="nav-toggle" class="sr-only" />
+    <label for="nav-toggle" class="nav-burger" aria-label="Open menu"><span></span><span></span></label>
     <nav aria-label="Primary">
       <a href="#product">Product</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
-      <a href="#docs">Docs</a>
+      <a href="/docs">Docs</a>
+      <a class="btn btn-ghost nav-cta" href="#start">Sign in</a>
     </nav>
-    <a class="btn btn-ghost nav-cta" href="#start">Sign in</a>
   </div>
 </header>
 
@@ -18,8 +20,19 @@ import Logo from './Logo.astro';
   .nav { position: absolute; inset: 0 0 auto 0; z-index: 10; }
   .nav-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
   .brand { font-size: 1.15rem; display: inline-flex; }
-  nav { display: flex; gap: 28px; font-size: 0.95rem; color: var(--mist); }
+  nav { display: flex; gap: 28px; align-items: center; font-size: 0.95rem; color: var(--mist); }
   nav a:hover { color: var(--bone); }
-  .nav-cta { height: 40px; padding-inline: 18px; }
-  @media (max-width: 900px) { nav { display: none; } }
+  .nav-cta { height: 40px; padding-inline: 18px; color: var(--bone); margin-left: 12px; }
+  .nav-burger { display: none; width: 40px; height: 40px; place-items: center; cursor: pointer; }
+  .nav-burger span { display: block; width: 20px; height: 1.5px; background: var(--bone); margin: 3px 0; transition: transform .2s; }
+  @media (max-width: 900px) {
+    .nav-burger { display: grid; }
+    nav { display: none; position: absolute; left: 0; right: 0; top: 76px; flex-direction: column; align-items: start; gap: 4px; padding: 12px var(--gutter) 28px; background: var(--ink); border-bottom: var(--rule); font-size: 1.2rem; }
+    nav a { padding: 10px 0; }
+    .nav-cta { margin: 14px 0 0; }
+    #nav-toggle:checked ~ nav { display: flex; }
+    #nav-toggle:checked ~ .nav-burger span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    #nav-toggle:checked ~ .nav-burger span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+    #nav-toggle:focus-visible ~ .nav-burger { outline: 2px solid var(--cobalt-soft); border-radius: 6px; }
+  }
 </style>
