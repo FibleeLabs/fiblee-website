@@ -1,15 +1,16 @@
 ---
-interface Props { size?: number; class?: string; wordmark?: boolean }
-const { size = 28, class: cls = '', wordmark = true } = Astro.props;
+import Wordmark from './Wordmark.astro';
+interface Props { size?: number; class?: string; tone?: 'dark' | 'light' }
+const { size = 28, class: cls = '', tone = 'dark' } = Astro.props;
 const wordH = Math.round(size * 0.42);
 const wordW = Math.round(wordH * 911 / 110);
 ---
 <span class={`logo ${cls}`}>
   <img src="/brand/fiblee-mark-128.png" width={size} height={size} alt="" decoding="async" />
-  {wordmark && <img class="logo-word" src="/brand/fiblee-wordmark.png" width={wordW} height={wordH} alt="Fiblee" decoding="async" />}
+  <span class={`lw ${tone}`} style={`width:${wordW}px`}><Wordmark /></span>
 </span>
-
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 12px; color: inherit; }
-  .logo img:first-child { border-radius: 22%; }
+  .logo { display: inline-flex; align-items: center; gap: 12px; }
+  .logo img:first-child { border-radius: 24%; }
+  .lw { display: block; color: var(--ink); } .lw.light { color: var(--white); }
 </style>

@@ -1,0 +1,26 @@
+---
+import credits from '../data/credits.json';
+import Wordmark from './Wordmark.astro';
+const year = 2026;
+const credited = 'Photographs via Wikimedia Commons: car assembly line by Marek Ślusarczyk, CC BY 3.0; telephone exchange by Rodhullandemu, CC BY-SA 4.0; time clock, UK Ministry of Information, public domain';
+void credits;
+---
+<footer class="foot wrap">
+  <div class="ft-top">
+    <p class="ft-line">Software that does the work.</p>
+    <nav aria-label="Footer">
+      <a href="/operations">Operations</a><a href="/hr">HR</a><a href="/crm">CRM</a><a href="/docs">Docs</a><a href="mailto:hello@fiblee.com">hello@fiblee.com</a>
+    </nav>
+  </div>
+  <Wordmark class="ft-word" />
+  <p class="ft-legal">© {year} Fiblee. {credited}.</p>
+</footer>
+<style>
+  .foot { padding-top: 72px; padding-bottom: 32px; background: var(--white); display: grid; gap: 56px; }
+  .ft-top { display: flex; justify-content: space-between; align-items: start; gap: 32px; flex-wrap: wrap; }
+  .ft-line { font-size: var(--t-m); font-weight: 600; letter-spacing: -0.02em; max-width: 20ch; line-height: 1.2; }
+  nav { display: flex; gap: 28px; flex-wrap: wrap; font-weight: 500; color: var(--muted); }
+  nav a { transition: color .16s; } nav a:hover { color: var(--ink); }
+  :global(.ft-word) { color: var(--ink); }
+  .ft-legal { font-size: var(--t-xs); color: var(--muted); max-width: 80ch; }
+</style>

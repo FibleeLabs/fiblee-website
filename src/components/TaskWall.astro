@@ -1,0 +1,110 @@
+---
+// The hero: a wall of real work moving through the agent. Columns drift upward; each task
+// flips from working to done, or stops to ask a person.
+type T = { app: string; t: string; end: 'done' | 'ask'; note: string };
+const cols: T[][] = [
+  [
+    { app: 'HR', t: 'Matched 4,812 punches to shifts', end: 'done', note: '3 fixes found' },
+    { app: 'Sales', t: 'Order SO-1187 will miss Friday', end: 'ask', note: 'Send the new date?' },
+    { app: 'Accounts', t: 'Reconciled 214 payments', end: 'done', note: 'All matched' },
+    { app: 'CRM', t: 'Merged 37 duplicate contacts', end: 'done', note: 'One record each' },
+    { app: 'Stores', t: 'Steel stock runs out in 4 days', end: 'ask', note: 'Raise the purchase request?' },
+  ],
+  [
+    { app: 'CRM', t: 'Wrote 9 quote follow-ups', end: 'ask', note: 'Send all 9?' },
+    { app: 'Payroll', t: 'Checked November salaries', end: 'done', note: '412 of 415 match' },
+    { app: 'HR', t: 'Two certificates expire this month', end: 'done', note: 'Renewals booked' },
+    { app: 'Quality', t: 'Batch B-2291 failed inspection', end: 'ask', note: 'Hold the next batch?' },
+    { app: 'Sales', t: 'Drafted a quote from last year’s order', end: 'done', note: 'Ready to review' },
+  ],
+  [
+    { app: 'Accounts', t: '₹4.2 lakh is 30 days overdue', end: 'ask', note: 'Send 3 reminders?' },
+    { app: 'CRM', t: 'Scored 26 new enquiries', end: 'done', note: '5 worth a call' },
+    { app: 'HR', t: 'Answered 18 leave questions', end: 'done', note: 'From staff phones' },
+    { app: 'Production', t: 'Planned next week’s work orders', end: 'done', note: 'No clashes' },
+    { app: 'HR', t: 'E-1042 has no punch on Wednesday', end: 'ask', note: 'Mark present?' },
+  ],
+];
+---
+<div class="dash">
+<div class="dash-top">
+  <p class="dash-h"><span class="live" aria-hidden="true"></span>Agent activity, live</p>
+  <div class="stats">
+    <p class="stat"><span class="num" data-run>5</span><span class="lbl">Running now</span></p>
+    <p class="stat"><span class="num" data-res>38</span><span class="lbl">Results today, <b data-ask>6</b> need you</span></p>
+  </div>
+</div>
+<div class="wall" aria-hidden="true">
+  {cols.map((c, ci) => (
+    <div class="col" style={`--dur:${[46, 58, 52][ci]}s`}>
+      <div class="track">
+        {[...c, ...c].map((x, i) => (
+          <div class={`task ${x.end}`} style={`--k:${(i * 7 + ci * 3) % 10}`}>
+            <p class="app">{x.app}</p>
+            <p class="t">{x.t}</p>
+            <p class="st"><span class="ic"></span><span class="w">Working</span><span class="n">{x.note}</span></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+</div>
+
+<style>
+  .dash { background: var(--white); border-radius: 26px; padding: 22px 22px 0; }
+  .dash-top { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 2px 4px 22px; flex-wrap: wrap; }
+  .dash-h { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--muted); align-self: start; }
+  .live { width: 8px; height: 8px; border-radius: 50%; background: #2bd17e; box-shadow: 0 0 0 4px rgba(43,209,126,.15); animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .stats { display: flex; gap: 40px; }
+  .stat { display: grid; gap: 4px; }
+  .num { font-size: clamp(2rem, 3.4vw, 3.25rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--ink); transition: color .4s; }
+  .num.bump { color: var(--teal); transition: none; }
+  .lbl { font-size: 14px; color: var(--muted); } .lbl b { color: #9a5b00; font-weight: 600; }
+  .wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; height: min(56svh, 540px); overflow: hidden;
+    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+  .col:nth-child(2) { margin-top: -90px; } .col:nth-child(3) { margin-top: -40px; }
+  .track { display: grid; gap: 14px; animation: rise var(--dur) linear infinite; }
+  @keyframes rise { to { transform: translateY(calc(-50% - 7px)); } }
+  .wall:hover .track { animation-play-state: paused; }
+  .task { transition: background-color .4s, color .4s; background: var(--bg); border-radius: 14px; padding: 18px; display: grid; gap: 8px; color: var(--ink); }
+  .app { font-size: 13px; font-weight: 600; color: var(--teal); }
+  .t { font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+  .st { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .ic { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #cfdadc; border-top-color: var(--teal); animation: spin .8s linear infinite; flex: none; }
+  .n { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .task.done.fin .ic { animation: none; border: 0; background: var(--teal); }
+  .task.ask.fin { background: var(--amber); color: var(--ink); }
+  .task.ask.fin .app { color: #5a3a00; }
+  .task.ask.fin .ic { animation: none; border: 0; background: var(--ink); }
+  .task.ask.fin .st { color: var(--ink); font-weight: 600; }
+  .task.fin .w { display: none; } .task.fin .n { display: inline; }
+  .task.fin .ic { animation: none; }
+  @media (max-width: 980px) { .wall { height: 380px; grid-template-columns: repeat(2, 1fr); } .col:nth-child(3) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .track, .ic { animation: none !important; } }
+</style>
+
+<script>
+  // Tasks finish in turn: spinner, then a tick or a question for a person.
+  const tasks = [...document.querySelectorAll<HTMLElement>('.wall .task')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tasks.forEach((t) => { if (Math.random() < 0.55 || reduced) t.classList.add('fin'); });
+  const run = document.querySelector<HTMLElement>('[data-run]');
+  const res = document.querySelector<HTMLElement>('[data-res]');
+  let running = 5, results = 38, asks = 6;
+  const ask = document.querySelector<HTMLElement>('[data-ask]');
+  const bump = (el: HTMLElement | null, v: number) => {
+    if (!el) return; el.textContent = v.toLocaleString('en-IN'); el.classList.add('bump');
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('bump')));
+  };
+  if (!reduced) setInterval(() => {
+    const t = tasks[Math.floor(Math.random() * tasks.length)];
+    const finishing = !t.classList.contains('fin');
+    t.classList.toggle('fin');
+    if (finishing && Math.random() < 0.35) { results += 1; bump(res, results); if (t.classList.contains('ask')) { asks += 1; if (ask) ask.textContent = String(asks); } }
+    running = Math.max(3, Math.min(8, running + (finishing ? -1 : 1)));
+    if (run) run.textContent = String(running);
+  }, 1100);
+</script>

@@ -1,0 +1,11 @@
+---
+// The Fiblee wordmark as vector strokes, drawn from the logo's letterforms. Sharp at any size.
+interface Props { class?: string; title?: string }
+const { class: cls = '', title = 'Fiblee' } = Astro.props;
+import { wordmarkPath } from '../data/wordmark';
+---
+<svg class={`wm ${cls}`} viewBox="0 0 911 110" role="img" aria-label={title}>
+  <path fill="none" stroke="currentColor" stroke-width="14" stroke-linejoin="round"
+    d={wordmarkPath} />
+</svg>
+<style>.wm { display: block; width: 100%; height: auto; overflow: visible; }</style>

@@ -1,0 +1,134 @@
+---
+// The hero: a live agent run. Each task streams its steps, then stops at a decision for a person.
+const runs = [
+  {
+    id: 'hr', tab: 'Before payroll', app: 'Fiblee HR',
+    task: 'Check this month’s attendance before payroll runs',
+    steps: ['Read 4,812 punches from the biometric machine', 'Matched them against shifts, leave and permissions', 'Found 3 people with a missing punch', 'Checked the gate register for each of them'],
+    result: { title: '3 attendance fixes are ready', body: 'Employee E-1042 has no punch on Wednesday, but signed the gate register at 09:10. Mark present?', yes: 'Approve all 3', no: 'Review each' },
+  },
+  {
+    id: 'crm', tab: 'Quiet quotes', app: 'Fiblee CRM',
+    task: 'Follow up every quote that has gone quiet',
+    steps: ['Scanned 46 open quotes', 'Found 9 with no reply for more than a week', 'Read the last conversation on each one', 'Wrote a follow-up for each, in your words'],
+    result: { title: '9 follow-ups are drafted', body: '“Hello, just checking on the quote we sent on the 26th. We can hold the price until Friday.”', yes: 'Send all 9', no: 'Edit first' },
+  },
+  {
+    id: 'ops', tab: 'Orders at risk', app: 'Fiblee Operations',
+    task: 'Find orders that will miss their dispatch date',
+    steps: ['Checked 212 open orders against the production plan', 'Order SO-1187 depends on a batch that failed inspection', 'The next free slot is on Monday', 'Drafted a new date for the customer'],
+    result: { title: '1 order will be late', body: 'SO-1187 moves from Friday to Tuesday. The note to the customer is written and waiting.', yes: 'Send the note', no: 'Change the date' },
+  },
+];
+---
+<div class="con">
+  <div class="con-bar">
+    <div class="con-tabs" role="tablist" aria-label="Agent tasks">
+      {runs.map((r, i) => (
+        <button type="button" role="tab" class="con-tab" data-i={i} aria-selected={i === 0 ? 'true' : 'false'}><span class="con-tick" aria-hidden="true"></span>{r.tab}</button>
+      ))}
+    </div>
+    <span class="con-live"><span aria-hidden="true"></span>Agent running</span>
+  </div>
+  {runs.map((r, i) => (
+    <div class="con-run" data-i={i} hidden={i !== 0} role="tabpanel">
+      <p class="con-app">{r.app}</p>
+      <p class="con-task">{r.task}</p>
+      <ol class="con-steps">
+        {r.steps.map((s) => <li><span class="dot" aria-hidden="true"></span>{s}</li>)}
+      </ol>
+      <div class="con-out">
+        <p class="out-h"><img src="/brand/fiblee-mark-128.png" width="20" height="20" alt="" />{r.result.title}</p>
+        <p class="out-b">{r.result.body}</p>
+        <p class="out-act"><span class="b yes">{r.result.yes}</span><span class="b">{r.result.no}</span></p>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .con { background: var(--white); border-radius: 22px; overflow: hidden; color: var(--ink); text-align: left; }
+  .con-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 12px 10px 10px; background: #eaf0f2; }
+  .con-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .con-tab { position: relative; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: 999px; background: none; font: 500 15px/1 var(--font); color: var(--muted); cursor: pointer; white-space: nowrap; transition: background-color .25s, color .25s; }
+  .con-tab:hover { color: var(--ink); }
+  .con-tab[aria-selected="true"] { background: var(--white); color: var(--ink); }
+  .con-tick { width: 8px; height: 8px; border-radius: 50%; background: #c9d6da; transition: background-color .3s; }
+  .con-tab[aria-selected='true'] .con-tick { background: var(--cyan); }
+  .con-live { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .con-live span { width: 8px; height: 8px; border-radius: 50%; background: #1fa35b; animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+
+  .con-run { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 48px; padding: clamp(24px, 3.4vw, 48px); min-height: 360px; }
+  .con-run[hidden] { display: none; }
+  .con-app { grid-column: 1; font-size: 14px; color: var(--teal); font-weight: 600; }
+  .con-task { grid-column: 1; font-size: clamp(1.25rem, 1.9vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin: 8px 0 28px; max-width: 26ch; }
+  .con-steps { grid-column: 1; list-style: none; display: grid; gap: 14px; font-size: 16px; }
+  .con-steps li { display: flex; gap: 12px; align-items: start; }
+  .dot { flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--ink); position: relative; }
+  .dot::after { content: ''; position: absolute; left: 6px; top: 3.5px; width: 4px; height: 8px; border: solid var(--cyan); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .con-out { grid-column: 2; grid-row: 1 / span 3; align-self: center; background: var(--night); color: var(--white); border-radius: 16px; padding: 24px; display: grid; gap: 12px; }
+  .out-h { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 18px; }
+  .out-h img { border-radius: 5px; }
+  .out-b { color: #d6e2e6; line-height: 1.5; }
+  .out-act { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .b { padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--night-2); color: var(--white); }
+  .b.yes { background: var(--cyan); color: var(--ink); }
+
+  /* streaming */
+  .js .con-steps li { opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+  .js .con-steps li.on { opacity: 1; transform: none; }
+  .js .con-steps li.work .dot { background: none; border: 2px solid #c9d6da; border-top-color: var(--teal); animation: spin .7s linear infinite; }
+  .js .con-steps li.work .dot::after { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .js .con-out { opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+  .js .con-out.on { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .con-run { grid-template-columns: 1fr; min-height: 0; }
+    .con-out { grid-column: 1; grid-row: auto; margin-top: 28px; }
+    .con-live { display: none; }
+    .con-run { padding: 22px; }
+    .con-app { display: none; }
+    .con-task { margin: 0 0 20px; }
+    .con-steps { gap: 10px; font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .con-live span { animation: none; }
+    .js .con-steps li, .js .con-out { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.con').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.con-tab')];
+    const runs = [...root.querySelectorAll<HTMLElement>('.con-run')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let at = 0, timers: number[] = [], auto = true, visible = false;
+    const later = (ms: number, f: () => void) => timers.push(window.setTimeout(f, ms));
+
+    const play = (i: number) => {
+      timers.forEach(clearTimeout); timers = []; at = i;
+      tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+      runs.forEach((r, k) => (r.hidden = k !== i));
+      const steps = [...runs[i].querySelectorAll('li')];
+      const out = runs[i].querySelector('.con-out')!;
+      if (reduced) { steps.forEach((s) => s.classList.add('on')); out.classList.add('on'); return; }
+      steps.forEach((s) => s.classList.remove('on', 'work')); out.classList.remove('on');
+      steps.forEach((s, k) => {
+        later(300 + k * 900, () => s.classList.add('on', 'work'));
+        later(300 + k * 900 + 750, () => s.classList.remove('work'));
+      });
+      const done = 300 + steps.length * 900 + 200;
+      later(done, () => out.classList.add('on'));
+      later(done + 4200, () => { if (auto && visible) play((at + 1) % runs.length); });
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => { auto = false; play(i); }));
+    let started = false;
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !started) { started = true; play(0); }
+      else if (visible && auto) play(at);
+    }, { threshold: 0.3 }).observe(root);
+  });
+</script>
