@@ -390,7 +390,7 @@ const frame = () => {
 };
 // ---------- whoosh: synthesised, plays once per dive; browsers need a click or key first ----------
 const sndBtn = section.querySelector<HTMLButtonElement>('.h3d-snd')!;
-let soundOn = localStorage.getItem('fiblee-sound') !== 'off', actx: AudioContext | null = null, played = false;
+let soundOn = localStorage.getItem('fiblee-sound') === 'on', actx: AudioContext | null = null, played = false;
 const setBtn = () => { sndBtn.setAttribute('aria-pressed', String(soundOn)); sndBtn.querySelector('.lbl')!.textContent = soundOn ? 'Sound on' : 'Sound off'; };
 setBtn();
 const unlock = () => { if (!actx) actx = new AudioContext(); if (actx.state === 'suspended') actx.resume(); };
