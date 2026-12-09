@@ -79,6 +79,7 @@ export const products: Product[] = [
     ],
     faq: [
       { q: 'Does Fiblee HR connect to our biometric machine?', a: 'Yes. Punches sync from the machine and are matched against shifts, leave and permissions before payroll.' },
+      { q: 'Does it work for foundries running round-the-clock shifts?', a: 'Yes. It was built alongside a working foundry: night shifts that cross midnight, rotating shift rosters and overtime are matched punch by punch before payroll.' },
       { q: 'Does it handle PF, ESI, professional tax and TDS?', a: 'Yes. PF, ESI, professional tax by state and income tax under the old or new regime are set in payroll rules by an admin, so changes need no developer.' },
       { q: 'Can staff see their own payslips and leave?', a: 'Yes. Each person sees payslips, leave balance and policies on their phone, and can apply for leave or permission there.' },
       { q: 'What does the agent do before payroll?', a: 'It reads every punch and leave request, finds the days that do not add up, and prepares the fixes for HR to approve.' },
@@ -114,6 +115,7 @@ export const products: Product[] = [
     ],
     faq: [
       { q: 'Who is Fiblee CRM for?', a: 'Companies that sell to other businesses: quotes, long follow-ups and repeat orders.' },
+      { q: 'Does it suit foundries and casting suppliers?', a: 'Yes. Foundries selling castings to OEMs live on enquiries, quotes, sample approvals and repeat orders, and Fiblee CRM keeps each of those on the customer record. It sits beside Fiblee Operations, the foundry ERP.' },
       { q: 'Does it send follow-ups automatically?', a: 'Sequences send follow-ups until the customer answers. The agent drafts them in your words, and nothing goes out until you approve.' },
       { q: 'Can customers book a meeting with us?', a: 'Yes. Booking pages let customers pick a free slot, and the meeting is kept on their record.' },
       { q: 'Can it capture leads from our website?', a: 'Yes. Web forms send each enquiry in as a lead, scored so the best ones come first.' },
