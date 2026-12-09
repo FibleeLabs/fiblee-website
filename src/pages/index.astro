@@ -8,6 +8,7 @@ import Hero3D from '../components/Hero3D.astro';
 import Frag from '../components/Frag.astro';
 import { products } from '../data/products';
 
+const cat = { operations: 'Foundry ERP: heats, moulding, quality & dispatch', hr: 'Attendance, leave & payroll', crm: 'Leads, quotes & follow-ups' } as const;
 const demo = 'mailto:hello@fiblee.com?subject=Fiblee%20demo';
 const loop = [
   { h: 'It watches', p: 'The agent is built into the software, so it reads every record as it is saved: each punch, quote, order and payment. Nothing has to be exported first.' },
@@ -17,7 +18,7 @@ const loop = [
 const queue = [
   { app: 'HR', text: 'Mark employee E-1042 present on Wednesday', why: 'Signed the gate register at 09:10' },
   { app: 'CRM', text: 'Send 9 quote follow-ups', why: 'No reply for more than a week' },
-  { app: 'Operations', text: 'Move SO-1187 to Tuesday', why: 'Its batch failed inspection' },
+  { app: 'Operations', text: 'Move SO-1187 to Tuesday', why: 'Its heat failed inspection' },
   { app: 'Accounts', text: 'Send 3 payment reminders', why: '₹4.2 lakh over 30 days' },
 ];
 const steps = [
@@ -27,7 +28,7 @@ const steps = [
   { h: 'Let the agent work', p: 'From the second week, its daily list arrives: what it found, what it prepared, what needs a yes.' },
 ];
 ---
-<Base title="Fiblee – Software that does the work" description="Fiblee builds operations, HR and sales software with AI agents inside. They read every record, do the routine work, and ask before anything goes out.">
+<Base title="Fiblee – Foundry ERP, HR &amp; CRM software with AI agents" description="Foundry ERP, HR and CRM software with AI agents inside. They read every heat, punch and quote, do the routine work and ask before anything goes out. Book a demo.">
   <Nav dark />
   <main class="day">
     <Hero3D />
@@ -66,9 +67,10 @@ const steps = [
       </div>
       <div class="prod-list">
         {products.map((p) => (
-          <a class="prod panel" href={`/${p.slug}`}>
+          <a class="prod panel" href={`/${p.slug}/`}>
             <div class="prod-text">
-              <div class="pname"><h3>{p.name}</h3><span class={`status ${p.status}`}>{p.status === 'live' ? 'Live' : 'Early access'}</span></div>
+              <div class="pname"><h3>{p.name}</h3><span class={`status st-${p.status}`}>{p.status === 'live' ? 'Live' : 'Early access'}</span></div>
+              <p class="prod-cat">{cat[p.slug]}</p>
               <p class="prod-line">{p.line}</p>
               <p class="prod-sub">{p.agents[0]}</p>
               <span class="link prod-more">See {p.name.replace('Fiblee ', '')}</span>
@@ -128,7 +130,7 @@ const steps = [
   .facts dt { font-weight: 600; color: var(--teal); }
   .facts dd { color: var(--ink); }
 
-  .close { padding-top: var(--section); display: grid; gap: 56px; }
+  .close { padding-top: var(--section); display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
 
   .how { padding-top: var(--section); }
   .loop { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px; }
@@ -141,14 +143,15 @@ const steps = [
   .prods-top { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: end; }
   .prods-top h2 { grid-column: 1 / span 6; }
   .prods-top .lead { grid-column: 8 / span 5; }
-  .prod-list { margin-top: 56px; display: grid; gap: 14px; }
+  .prod-list { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .prod { display: grid; grid-template-columns: 5fr 7fr; gap: var(--gap); align-items: center; padding: clamp(24px, 3vw, 48px); transition: background-color .3s var(--ease); }
   .prod:hover { background: #fbfcfc; }
-  .prod-text { display: grid; gap: 14px; align-content: start; }
+  .prod-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
+  .prod-cat { font-size: var(--t-xs); font-weight: 600; color: var(--teal); }
   .pname { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .pname h3 { font-size: clamp(1.75rem, 2.8vw, 2.75rem); }
   .status { width: max-content; flex: none; font-size: var(--t-xs); font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--surface); color: var(--muted); }
-  .status.live { background: #d5f2ea; color: #0b5e4a; }
+  .status.st-live { background: #d5f2ea; color: #0b5e4a; }
   .prod-line { font-size: var(--t-m); line-height: 1.35; max-width: 26ch; }
   .prod-sub { max-width: 40ch; color: var(--muted); }
   .prod-more { justify-self: start; margin-top: 6px; font-weight: 600; }
@@ -185,7 +188,8 @@ const steps = [
     .live-text, .live-dash, .prods-top h2, .prods-top .lead, .yes-text, .q, .end-h, .end-act { grid-column: 1 / -1; }
     .live-text { position: static; }
     .loop { grid-template-columns: 1fr; }
-    .prod { grid-template-columns: 1fr; }
+    .prod { grid-template-columns: minmax(0, 1fr); }
+    .prod > * { min-width: 0; }
     .steps { grid-template-columns: 1fr 1fr; }
     .q { margin-top: 32px; }
   }

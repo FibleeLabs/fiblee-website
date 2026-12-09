@@ -1,5 +1,23 @@
 [
-  { "file": "public/images/assembly-line.jpg", "title": "002 Production line - car assembly line in General Motors Manufacturing Poland - Gliwice", "author": "Marek Ślusarczyk (Tupungato)", "licence": "CC BY 3.0", "source": "https://commons.wikimedia.org/w/index.php?curid=116381370" },
-  { "file": "public/images/telephone-exchange.jpg", "title": "1940s N935 telephone exchange", "author": "Rodhullandemu", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=66686359" },
-  { "file": "public/images/time-clock-1940.jpg", "title": "Clocking in, 1940", "author": "UK Ministry of Information", "licence": "Public domain", "source": "Wikimedia Commons" }
+  {
+    "file": "public/images/ops-foundry-pour.webp",
+    "title": "Man Pouring Hot Liquid Metal",
+    "author": "Pexels contributor",
+    "licence": "Pexels License",
+    "source": "https://www.pexels.com/photo/man-pouring-hot-liquid-metal-7505186/"
+  },
+  {
+    "file": "public/images/hr-team.webp",
+    "title": "Smiling group of colleagues discussing project in office",
+    "author": "Andrea Piacquadio",
+    "licence": "Pexels License",
+    "source": "https://www.pexels.com/photo/smiling-group-of-colleagues-discussing-project-in-office-3860819/"
+  },
+  {
+    "file": "public/images/crm-sales-meeting.webp",
+    "title": "Man and Woman Presenting at the Office",
+    "author": "Pexels contributor",
+    "licence": "Pexels License",
+    "source": "https://www.pexels.com/photo/man-and-woman-presenting-at-the-office-8555605/"
+  }
 ]

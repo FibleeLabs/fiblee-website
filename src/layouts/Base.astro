@@ -1,7 +1,19 @@
 ---
+import '@fontsource-variable/schibsted-grotesk/wght.css';
 import '../styles/global.css';
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; type?: 'website' | 'article'; image?: string; extraLd?: object[]; noindex?: boolean }
+const { title, description, type = 'website', image, extraLd = [], noindex: forceNoindex = false } = Astro.props;
+const site = 'https://fiblee.com';
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const noindex = forceNoindex || Astro.url.pathname.startsWith('/docs') || Astro.url.pathname.startsWith('/404');
+const canonical = new URL(path, site).href;
+const ogImage = image ? new URL(image, site).href : site + '/og-image.jpg';
+const ld = JSON.stringify([
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Fiblee', url: site, logo: site + '/brand/fiblee-logo-full.png', email: 'hello@fiblee.com' },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Fiblee', applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
+    description: 'Operations, HR and CRM software with AI agents built in.', url: site, publisher: { '@type': 'Organization', name: 'Fiblee' } },
+  ...extraLd,
+]);
 ---
 <!doctype html>
 <html lang="en">
@@ -14,13 +26,20 @@ const { title, description } = Astro.props;
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:image" content="https://fiblee.com/brand/fiblee-logo-full.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <script type="application/ld+json" set:html={ld} />
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>

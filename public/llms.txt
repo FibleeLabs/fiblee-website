@@ -1,0 +1,21 @@
+# Fiblee
+
+> Fiblee builds foundry ERP, HR and CRM software with AI agents built in. The agents read every record as it is saved, do the routine work (checks, drafts, reminders) and ask a person before anything is sent, paid or changed. Built for Indian manufacturing companies, starting with foundries.
+
+Key facts:
+- Three products: Fiblee Operations (foundry ERP, live and in daily use in a foundry), Fiblee HR (early access) and Fiblee CRM (early access).
+- The agent never acts on its own: anything that sends, pays or changes a record waits for a person's approval, and every step is logged with who approved it.
+- Works alongside existing tools: sales invoices go to TallyPrime, where the e-invoice, e-way bill and GST returns are made.
+- A pilot starts with one team and one problem, runs alongside current tools, and needs no migration.
+- Contact: hello@fiblee.com
+
+## Products
+
+- [Fiblee Operations](https://fiblee.com/operations/): Foundry ERP covering melting and heats, moulding, core making and pouring plans, fettling, shot blasting and heat treatment, lab results and test certificates, quality (inspection, MPI, radiography, CAPA, internal audits), stores and job work, piece-rate contract wages matched heat by heat, sales and dispatch with Tally, maintenance and a customer portal. Every casting is traced to its heat.
+- [Fiblee HR](https://fiblee.com/hr/): Attendance synced from biometric machines, leave and approvals, payroll with PF, ESI, professional tax by state and income tax under the old or new regime (set by an admin), staff self-service on phones, recruitment, probation, training and performance.
+- [Fiblee CRM](https://fiblee.com/crm/): For companies that sell to other businesses. Lead scoring, web forms and booking pages, deals and quotes, a shared inbox, follow-up sequences, email campaigns, duplicate merging, sales targets and reports.
+
+## Company
+
+- [Home](https://fiblee.com/): What Fiblee is and how the agents work.
+- [How a pilot works](https://fiblee.com/#start): Start with one team, not a migration.

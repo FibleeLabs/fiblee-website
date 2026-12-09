@@ -3,9 +3,9 @@ import Logo from './Logo.astro';
 const path = Astro.url.pathname;
 const { dark = false } = Astro.props as { dark?: boolean };
 const links = [
-  { href: '/operations', label: 'Operations' },
-  { href: '/hr', label: 'HR' },
-  { href: '/crm', label: 'CRM' },
+  { href: '/operations/', label: 'Operations' },
+  { href: '/hr/', label: 'HR' },
+  { href: '/crm/', label: 'CRM' },
   { href: '/#how', label: 'How it works' },
 ];
 ---
@@ -15,7 +15,7 @@ const links = [
     <input type="checkbox" id="nav-toggle" class="sr-only" aria-label="Menu" />
     <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span></label>
     <nav aria-label="Primary">
-      {links.map((l) => <a href={l.href} aria-current={path.startsWith(l.href) && l.href !== '/#how' ? 'page' : undefined}>{l.label}</a>)}
+      {links.map((l) => <a href={l.href} aria-current={(path.endsWith('/') ? path : path + '/').startsWith(l.href) && l.href !== '/#how' ? 'page' : undefined}>{l.label}</a>)}
       <a class="btn btn-small nav-cta" href="mailto:hello@fiblee.com?subject=Fiblee%20demo">Book a demo</a>
     </nav>
   </div>

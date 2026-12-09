@@ -14,7 +14,7 @@
   --night-2: #0d1f27;
   --night-muted: #9db1ba;
 
-  --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
 
   --t-xl: clamp(2.75rem, 7.2vw, 7.25rem);
   --t-l: clamp(2rem, 3.6vw, 3.5rem);
@@ -29,7 +29,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
